@@ -1,0 +1,97 @@
+@use '../styles/mixins/index' as *
+
+.voice-recorder
+  display: flex
+  flex-direction: column
+  align-items: center
+  justify-content: center
+  gap: 2rem
+  padding: 2rem
+  min-height: 400px
+  background: rgba(255, 255, 255, 0.05)
+  backdrop-filter: blur(10px)
+  border-radius: 24px
+  border: 1px solid rgba(255, 255, 255, 0.1)
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3)
+
+  .recorder-title
+    font-size: 1.5rem
+    font-weight: 600
+    color: #fff
+    margin: 0
+
+  .status-badge
+    padding: 0.5rem 1rem
+    border-radius: 20px
+    font-size: 0.875rem
+    font-weight: 500
+    text-transform: uppercase
+    letter-spacing: 0.05em
+    background: rgba(255, 255, 255, 0.1)
+    color: #ccc
+
+    &.recording
+      background: rgba(255, 59, 48, 0.2)
+      color: #ff3b30
+      animation: pulse 2s infinite
+
+  .button-container
+    position: relative
+    display: flex
+    align-items: center
+    justify-content: center
+
+  .record-button
+    position: relative
+    z-index: 1
+    width: 100px
+    height: 100px
+    border-radius: 50%
+    border: none
+    background: linear-gradient(135deg, #ff3b30 0%, #ff2d55 100%)
+    cursor: pointer
+    display: flex
+    align-items: center
+    justify-content: center
+    box-shadow: 0 4px 15px rgba(255, 45, 85, 0.4)
+    transition: transform 0.2s cubic-bezier(0.175, 0.885, 0.32, 1.275)
+
+    &:hover:not(:disabled)
+      transform: scale(1.05)
+
+    &:active:not(:disabled)
+      transform: scale(0.95)
+
+    &:disabled
+      opacity: 0.6
+      cursor: not-allowed
+      background: #444
+      box-shadow: none
+
+    .icon
+      width: 40px
+      height: 40px
+      fill: #fff
+
+  .ripple
+    position: absolute
+    width: 100px
+    height: 100px
+    border-radius: 50%
+    border: 2px solid #ff3b30
+    pointer-events: none
+
+  .timer
+    font-family: 'Courier New', Courier, monospace
+    font-size: 2.5rem
+    font-weight: bold
+    color: #fff
+    text-shadow: 0 0 10px rgba(255, 255, 255, 0.5)
+
+@keyframes pulse
+  0%
+    opacity: 1
+  50%
+    opacity: 0.5
+  100%
+    opacity: 1
